@@ -23,3 +23,7 @@ if(modelDialog&&modelForm&&typeof modelDialog.showModal==='function'){
     modelDialog.close();
   });
 }
+
+// JavaScript yüklendiğinde ayrı form sayfası da aynı mesajı oluşturur.
+const fallbackForm=document.querySelector('#fallback-model-form');
+if(fallbackForm){const selected=new URLSearchParams(location.search).get('model');if(selected&&[...fallbackForm.elements.model.options].some(o=>o.value===selected))fallbackForm.elements.model.value=selected;fallbackForm.addEventListener('submit',event=>{event.preventDefault();if(!fallbackForm.reportValidity())return;const d=new FormData(fallbackForm);let lines=['Merhaba, aracım hakkında bilgi almak istiyorum.','Araç: SsangYong '+String(d.get('model')).trim(),'Model yılı: '+String(d.get('yil')).trim()];for(const [name,label] of [['km','Kilometre'],['motor','Motor / yakıt'],['sorun','Bakım ihtiyacı / sorun']]){const value=String(d.get(name)||'').trim();if(value)lines.push(label+': '+value)}window.open('https://wa.me/905417672554?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')});}
